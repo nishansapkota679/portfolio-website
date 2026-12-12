@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishan Sapkota</title>
+<meta name="claude:search" content="A personal portfolio website for a learner and builder from Kathmandu, Nepal, moving from civil engineering into IT, investing and business. Visitors see quick facts, his journey, projects, investing workflow, skills and contact details. Liquid glass design: frosted see-through panels that rise in and lift on hover, floating over a drawn teal Himalayan mountain lake at night with twinkling stars and moving ripples, like an iPhone glass interface or a glassmorphism dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, calm and clear; short facts over long paragraphs
+   IDEA liquid glass: frosted panels floating over moving water, like a phone's glass interface
+   PICTURE the water itself: deep teal and blue light pools behind every panel, with a glass dashboard of quick facts in the hero
+   COLOUR deep sea #06202b ground, aqua #5eead4 and sky #7dd3fc light, emerald #34d399 accent, white text
+   TYPE system SF / Inter, 700 for headings, 400 for text
+   LAYOUT laptop: hero glass panel left, fact tiles right; phone: one column, title, tiles, buttons */
+:root{color-scheme:dark;--ink:#f4fbfd;--soft:#b9d3dc;--dim:#8fb0bc;--acc:#34d399;--aqua:#5eead4;--sky:#7dd3fc;--g1:rgba(255,255,255,.16);--g2:rgba(6,36,48,.32);--edge:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:#06202b}
+body{margin:0;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.glass{background:linear-gradient(140deg,var(--g1),var(--g2));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--edge);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 32px rgba(0,18,30,.28)}
+.sub{color:var(--soft)}
+
+.glass{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(-120%);transition:transform .9s ease}
+.glass:hover::before{transform:translateX(120%)}
+.lift:hover,.js .lift.rv.in:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px rgba(0,18,30,.35)}
+.js .rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.js .rv.in{opacity:1;transform:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn:hover::after{left:130%}
+.hi i{animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+.stars circle{animation:tw 3.5s ease-in-out infinite}
+.stars circle:nth-child(2n){animation-delay:-1.2s}.stars circle:nth-child(3n){animation-delay:-2.4s}
+@keyframes tw{50%{opacity:.15}}
+.rip line{animation:rip 6s ease-in-out infinite}
+.rip line:nth-child(2n){animation-duration:7.5s;animation-direction:alternate-reverse}
+@keyframes rip{0%,100%{transform:translateX(0);opacity:.9}50%{transform:translateX(26px);opacity:.35}}
+.glow{animation:breathe 7s ease-in-out infinite;transform-origin:1180px 250px}
+@keyframes breathe{50%{opacity:.7;transform:scale(1.06)}}
+.nav nav a.on{background:rgba(255,255,255,.16);color:#fff}
+.steps .dot{transition:transform .4s}
+.steps li:hover .dot{transform:scale(1.15)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.water{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 90% at 10% 0%,#137083 0%,transparent 55%),radial-gradient(90% 80% at 100% 30%,#145a96 0%,transparent 60%),radial-gradient(100% 80% at 40% 100%,#0f7a6c 0%,transparent 60%),#08303d}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.water i{position:absolute;border-radius:50%;opacity:.3;mix-blend-mode:screen;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
+.water i:nth-child(1){width:46vmax;height:46vmax;left:-10vmax;top:-8vmax;background:radial-gradient(circle,#2dd4bf 0%,transparent 65%)}
+.water i:nth-child(2){width:40vmax;height:40vmax;right:-12vmax;top:18vh;background:radial-gradient(circle,#38a8f0 0%,transparent 65%);animation-duration:32s;animation-delay:-8s}
+.water i:nth-child(3){width:36vmax;height:36vmax;left:28vw;bottom:-14vmax;background:radial-gradient(circle,#22c38e 0%,transparent 65%);animation-duration:29s;animation-delay:-14s}
+.water::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 0 2px,transparent 2px 22px)}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,5vh) scale(1.12)}}
+</style>
+<div class="water" aria-hidden="true">
+<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3a4c"/><stop offset=".55" stop-color="#1a6f86"/><stop offset="1" stop-color="#2a93a3"/></linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e9fbff" stop-opacity=".55"/><stop offset=".25" stop-color="#bff3f5" stop-opacity=".28"/><stop offset="1" stop-color="#7fdde6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6dc"/><stop offset="1" stop-color="#3a9aac"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8296"/><stop offset="1" stop-color="#14566b"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11475a"/><stop offset="1" stop-color="#0a3242"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fa0"/><stop offset=".4" stop-color="#10566a"/><stop offset="1" stop-color="#062634"/></linearGradient>
+    <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4b5e" stop-opacity=".8"/><stop offset="1" stop-color="#0d4b5e" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle class="glow" cx="1180" cy="250" r="230" fill="url(#moon)"/>
+  <circle cx="1180" cy="250" r="34" fill="#effcff" opacity=".5"/>
+  <g class="stars" fill="#e6fbff" opacity=".7"><circle cx="210" cy="120" r="1.6"/><circle cx="380" cy="70" r="1.2"/><circle cx="560" cy="160" r="1.4"/><circle cx="760" cy="90" r="1.1"/><circle cx="920" cy="190" r="1.3"/><circle cx="1420" cy="110" r="1.5"/><circle cx="1520" cy="230" r="1.1"/><circle cx="120" cy="260" r="1.2"/><circle cx="660" cy="250" r="1"/><circle cx="1010" cy="60" r="1.2"/></g>
+  <path d="M0 560 L120 470 L210 500 L330 380 L420 430 L520 330 L610 410 L700 360 L800 250 L900 360 L990 320 L1090 420 L1200 340 L1300 410 L1400 300 L1500 380 L1600 340 L1600 640 L0 640Z" fill="url(#far)" opacity=".75"/>
+  <path d="M800 250 L760 300 L785 292 L800 310 L818 290 L840 300Z M520 330 L490 365 L512 360 L528 372 L548 360Z M1400 300 L1370 335 L1392 330 L1408 344 L1428 332Z M330 380 L305 410 L324 405 L340 416Z" fill="#f1fdff" opacity=".85"/>
+  <path d="M0 610 L90 540 L190 575 L300 480 L400 545 L470 510 L560 580 L680 470 L790 560 L880 520 L980 590 L1100 480 L1210 560 L1320 515 L1430 580 L1530 520 L1600 560 L1600 700 L0 700Z" fill="url(#mid)"/>
+  <path d="M0 680 L140 610 L260 650 L380 600 L520 660 L640 620 L760 670 L900 630 L1040 680 L1180 625 L1330 670 L1470 630 L1600 660 L1600 740 L0 740Z" fill="url(#near)"/>
+  <rect y="720" width="1600" height="280" fill="url(#lake)"/>
+  <path d="M0 720 L140 790 L260 760 L380 800 L520 750 L640 785 L760 745 L900 780 L1040 740 L1180 790 L1330 750 L1470 785 L1600 760 L1600 720Z" fill="url(#refl)"/>
+  <rect x="1150" y="730" width="60" height="230" fill="#dffaff" opacity=".12"/>
+  <g class="rip" stroke="#bff3f5" stroke-linecap="round" opacity=".35">
+    <line x1="1120" y1="760" x2="1240" y2="760" stroke-width="2"/><line x1="1135" y1="790" x2="1225" y2="790" stroke-width="2"/><line x1="1100" y1="825" x2="1260" y2="825" stroke-width="1.5"/><line x1="1150" y1="860" x2="1210" y2="860" stroke-width="1.5"/>
+    <line x1="140" y1="800" x2="320" y2="800" stroke-width="1"/><line x1="420" y1="850" x2="640" y2="850" stroke-width="1"/><line x1="760" y1="900" x2="980" y2="900" stroke-width="1"/><line x1="1340" y1="880" x2="1520" y2="880" stroke-width="1"/><line x1="240" y1="930" x2="420" y2="930" stroke-width="1"/>
+  </g>
+</svg>
+<i></i><i></i><i></i></div>
+
+<style>
+.navwrap{position:sticky;top:12px;z-index:10;padding:0 max(5vw,16px)}
+.nav{max-width:1180px;margin:12px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 10px 8px 18px;border-radius:999px}
+.logo{font-weight:700;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;padding:6px 0}
+.logo b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:linear-gradient(140deg,var(--aqua),var(--acc));color:#05312a}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav nav a{text-decoration:none;font-size:14.5px;color:var(--soft);padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.nav nav a:hover,.nav nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;outline:none}
+@media(max-width:640px){.nav{border-radius:22px}.nav nav a{padding:7px 10px}}
+</style>
+<div class="navwrap"><header class="nav glass">
+  <a class="logo" href="#top"><b>NS</b>Nishan Sapkota</a>
+  <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#investing">Investing</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header></div>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}
+.intro{padding:clamp(26px,4vw,48px)}
+.hi{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-bottom:22px}
+.hi i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.hero h1{font-size:clamp(44px,6.4vw,76px)}
+.hero h1 span{display:block;color:var(--soft);font-weight:600;font-size:.42em;letter-spacing:-.015em;margin-top:14px;line-height:1.3}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);transition:transform .2s,background .2s}
+.btn.main{background:#f4fbfd;color:#06303a;border-color:#f4fbfd}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.quote{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);color:var(--soft);font-size:15px}
+.quote b{color:#fff;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{padding:20px;display:flex;flex-direction:column;gap:6px}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);margin-bottom:8px}
+.tile strong{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;line-height:1.1}
+.tile span{font-size:14px;color:var(--soft);line-height:1.4}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band" id="top" style="padding-top:28px">
+  <div class="wrap">
+    <div class="intro glass rv">
+      <div class="hi"><i></i>Kathmandu, Nepal</div>
+      <h1>Nishan Sapkota<span>Learning, exploring and building across technology, finance and business.</span></h1>
+      <div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+      <p class="quote"><b>"Risk is always better than the regret."</b> The line I try to live by.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
+.about .txt{padding:clamp(24px,3.5vw,40px)}
+.about h2{margin-bottom:16px}
+.path{padding:clamp(20px,3vw,32px)}
+.path h3{margin-bottom:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--aqua),var(--acc));opacity:.55}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:start;padding:10px 0;position:relative}
+.steps .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:#0b3f4c;border:1px solid rgba(255,255,255,.3)}
+.steps li:last-child .dot{background:var(--acc);color:#05312a;border-color:var(--acc)}
+.steps b{display:block;font-weight:600}
+.steps span{font-size:14.5px;color:var(--soft)}
+.steps em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap;padding-top:3px}
+@media(max-width:880px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps li{grid-template-columns:32px minmax(0,1fr)}.steps em{grid-column:2;padding:0}}
+</style>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div class="txt glass rv">
+      <h2>About me</h2>
+      <p class="sub">I started in civil engineering, working on construction sites with surveying tools and AutoCAD. Now I study IT, write research-based scripts and learn how businesses create value.</p>
+      <p class="sub">I don't want to fit one field. I want to understand how buildings, software, companies and money work, and use that to build something of my own.</p>
+      <p class="sub" style="margin:0">I learn best by doing, one real project at a time.</p>
+    </div>
+    <div class="path glass rv">
+      <h3>My journey so far</h3>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:22px}
+.head p{margin:0}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{padding:24px;display:flex;flex-direction:column;gap:10px}
+.badge{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#a7f3d0;border:1px solid rgba(52,211,153,.35)}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card ul{margin:2px 0 0;padding-left:1.1em;color:var(--soft);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+@media(max-width:940px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head rv"><h2>Projects</h2><p class="sub">Small, real projects. Each one teaches the next.</p></div>
+    <div class="pgrid" id="proj"></div>
+  </div>
+</section>
+
+<style>
+.inv .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}
+.inv .box{padding:clamp(22px,3vw,34px)}
+.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{counter-increment:f;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.flow b{display:flex;align-items:center;gap:8px;font-weight:600}
+.flow b::before{content:counter(f);width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(94,234,212,.2);color:var(--aqua)}
+.flow span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.3);color:#d6f0ff}
+.nadi .badge{margin-bottom:14px}
+@media(max-width:940px){.inv .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="inv band" id="investing">
+  <div class="wrap">
+    <div class="box glass rv">
+      <h2>Investing</h2>
+      <p class="sub" style="margin-top:14px">I invest in the Nepalese stock market for the long term, inspired by Benjamin Graham's <i>The Intelligent Investor</i>. I study the business first, then the price. Every company goes through the same eight steps.</p>
+      <ol class="flow" id="flow"></ol>
+      <div class="chips" id="metrics"></div>
+    </div>
+    <div class="box glass nadi rv">
+      <span class="badge">Long-term plan</span>
+      <h3 style="font-size:24px">Nadi Investment Company</h3>
+      <p class="sub" style="margin-top:12px">My goal is to build a Nepal-based investment company with friends, run on research, discipline and transparency.</p>
+      <p class="sub">It's still an idea I'm working toward. For now I'm learning how investment firms are run.</p>
+      <p class="sub" style="margin:0;font-size:14.5px">Tools I use: NEPSE, NEPSE Alpha, Mero Share, annual reports.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sk{padding:22px}
+.sk h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.sk li{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.lv{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;align-self:center}
+.lv.w{background:rgba(52,211,153,.16);color:#a7f3d0}
+.lv.l{background:rgba(125,211,252,.14);color:#cdeeff}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--soft)}
+@media(max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head rv"><h2>Skills</h2><div class="key"><span><span class="lv w">Used at work</span></span><span><span class="lv l">Learning</span></span></div></div>
+    <div class="sgrid" id="skillgrid"></div>
+  </div>
+</section>
+
+<style>
+.ct{padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.mail strong{font-size:clamp(16px,2vw,20px);font-weight:600;overflow-wrap:anywhere;margin-right:auto}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#f4fbfd;color:#06303a;font:600 14.5px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.mail small{flex-basis:100%;color:var(--dim);font-size:13px}
+footer{color:var(--dim);font-size:14px;padding:0 max(5vw,16px) 36px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="ct glass rv">
+      <div>
+        <h2>Let's talk</h2>
+        <p class="sub" style="margin:14px 0 0">About investing, business ideas, technology or writing. I'm always happy to learn from people further along the road.</p>
+      </div>
+      <div class="mail">
+        <strong id="em">hello@sapkotanishan.com.np</strong>
+        <button class="copy" id="cp" type="button">Copy email</button>
+        <small>Sample address, to be replaced with the real one.</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Nishan Sapkota · Kathmandu, Nepal</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const tiles=[
+  {i:"build",v:"3 years",d:"Construction and surveying work"},
+  {i:"cap",v:"BIT",d:"Student, Purbanchal University"},
+  {i:"pen",v:"Scriptwriter",d:"Atriya Creations Pvt. Ltd."},
+  {i:"chart",v:"NEPSE",d:"Long-term investor in training"}
+];
+const steps=[
+  {t:"Civil engineering diploma",d:"Surveying, drawings, AutoCAD",y:"3 years"},
+  {t:"Site and survey work",d:"Levelling and measurement",y:"About 3 yrs"},
+  {t:"Scriptwriter",d:"Research and storytelling",y:"Now"},
+  {t:"Bachelor of IT",d:"Programming and AI",y:"Now"},
+  {t:"Investing and business",d:"Building toward my own company",y:"Next"}
+];
+const projects=[
+  {t:"Smart Daily Life Manager",s:"In progress",d:"My first BIT project: a C console app, built with a classmate.",l:["Tasks and habits","Expenses and budget","Weekly report"],g:["C","GCC","Git"]},
+  {t:"Investment Journal",s:"Ongoing",d:"My spreadsheet system for researching and tracking NEPSE companies.",l:["Screening and analysis","Watchlist and portfolio","Dividends, fees and tax"],g:["Google Sheets","NEPSE"]},
+  {t:"This website",s:"Live",d:"My home on the web, where I record my journey and projects as they grow.",l:["Portfolio","Investing notes","Blog later"],g:["HTML","CSS","JS"]}
+];
+const flow=[["Find","Spot companies"],["Screen","Filter by numbers"],["Understand","How it earns"],["Analyze","Read statements"],["Value","What it's worth"],["Risk","What could go wrong"],["Decide","Buy, wait or pass"],["Monitor","Review over time"]];
+const metrics=["P/E","P/B","EPS","ROE","ROA","Debt to equity","Cash flow","Dividends","NPA"];
+const skills=[
+  {h:"Engineering",i:[["AutoCAD","w"],["SketchUp","w"],["Surveying","w"],["V-Ray, Lumion",""]]},
+  {h:"Programming",i:[["C","l"],["Git and GitHub","l"],["HTML and CSS","l"],["VS Code, GCC","l"]]},
+  {h:"Web",i:[["WordPress","l"],["SEO basics","l"],["Website content",""],["AI tools",""]]},
+  {h:"Office and research",i:[["Excel and Sheets",""],["Word",""],["Scriptwriting","w"],["Financial statements","l"]]}
+];
+/* ================================== */
+const svg={
+  build:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>',
+  cap:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+  pen:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
+  chart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$('tiles').innerHTML=tiles.map(t=>`<div class="tile glass lift rv"><span class="ic">${svg[t.i]||''}</span><strong>${esc(t.v)}</strong><span>${esc(t.d)}</span></div>`).join('');
+$('steps').innerHTML=steps.map((s,k)=>`<li><span class="dot">${k+1}</span><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div><em>${esc(s.y)}</em></li>`).join('');
+$('proj').innerHTML=projects.map(p=>`<article class="card glass lift rv"><span class="badge">${esc(p.s)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+$('flow').innerHTML=flow.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join('');
+$('metrics').innerHTML=metrics.map(m=>`<span>${esc(m)}</span>`).join('');
+$('skillgrid').innerHTML=skills.map(s=>`<div class="sk glass lift rv"><h3>${esc(s.h)}</h3><ul>${s.i.map(x=>`<li><span>${esc(x[0])}</span>${x[1]?`<span class="lv ${x[1]}">${x[1]==='w'?'Used at work':'Learning'}</span>`:''}</li>`).join('')}</ul></div>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const groups=new Map();
+  document.querySelectorAll('.rv').forEach(el=>{const k=el.parentElement;const n=groups.get(k)||0;el.style.transitionDelay=(n*90)+'ms';groups.set(k,n+1);});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='0ms'},1300);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),4000);
+  const cnt=document.querySelector('.tile strong');
+  if(cnt&&/^\d/.test(cnt.textContent)){const m=cnt.textContent.match(/^(\d+)(.*)$/);let v=0;const end=+m[1];const t=setInterval(()=>{v++;cnt.textContent=v+m[2];if(v>=end)clearInterval(t)},260);cnt.textContent='0'+m[2];}
+}
+const links=[...document.querySelectorAll('.nav nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const nio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>nio.observe(x));
+const cp=$('cp');
+cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('em').textContent);cp.textContent='Copied';setTimeout(()=>{cp.textContent='Copy email'},1800)}
+  catch(e){cp.textContent='Select and copy'}
+});
+}
+</script>
+</body>
+</html>
